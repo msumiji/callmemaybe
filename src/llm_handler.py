@@ -15,6 +15,10 @@ def generate_text(
     for _ in range(max_tokens):
         logits = model.get_logits_from_input_ids(input_ids)
 
+        for token_id in range(len(logits)):
+            if not is_valid_json_token(token_id, input_ids, model):
+                logits[token_id] = float("-inf")
+
         next_token_id = max(
             range(len(logits)),
             key=lambda i: logits[i],
