@@ -20,7 +20,7 @@ def main() -> None:
 
      # Initialize the LLM.
     model = Small_LLM_Model(device="cpu")
-    test_case = test_cases[1]
+    test_case = test_cases[2]
 
     prompt = create_prompt(
         test_case.prompt,
